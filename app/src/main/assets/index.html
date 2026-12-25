@@ -1,0 +1,82 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--m:#9FD8CB;--c:#E86A4A;--e:cubic-bezier(.2,.9,.25,1.15)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#171a2b;color:#f4f5fb;font:16px system-ui;overflow:hidden;height:100vh}
+i{position:fixed;width:80vw;height:80vw;border-radius:50%;filter:blur(70px);opacity:.45;background:var(--m);top:-20vw;left:-30vw;animation:d 14s ease-in-out infinite alternate}
+i+i{background:var(--c);top:auto;left:auto;bottom:-10vw;right:-35vw;animation-delay:-7s}
+@keyframes d{to{transform:translate(18vw,14vh) scale(1.2)}}
+main{position:relative;display:flex;width:300%;height:100%;transition:transform .7s var(--e)}
+section{width:33.333%;overflow-y:auto;scroll-behavior:smooth;padding:28px 20px 120px;text-align:center;opacity:.2;transform:scale(.94);transition:.6s}
+section.in{opacity:1;transform:none}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.5px}p{color:#c3c6da;margin:6px 0 18px}
+.g,button,input,nav{border:1px solid #ffffff2b;background:linear-gradient(145deg,#ffffff24,#ffffff0a);backdrop-filter:blur(22px) saturate(1.8);box-shadow:inset 0 1px 1px #ffffff66,inset 0 -8px 20px #ffffff0d,0 14px 34px #0004;color:inherit}
+.g{border-radius:28px;padding:18px;margin:14px 0}
+button{font:600 16px system-ui;border-radius:20px;padding:15px;width:100%;margin:6px 0;display:flex;gap:12px;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:transform .45s var(--e),box-shadow .4s,color .3s}
+button::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--m),var(--c));opacity:0;transition:opacity .4s;z-index:-1}
+button{isolation:isolate}
+@media(hover:hover){button:hover{transform:translateY(-3px);color:#171a2b}button:hover::before{opacity:1}}
+button:active,button.sel{color:#171a2b;transform:scale(.96)}button:active::before,button.sel::before{opacity:1}
+button:focus-visible,input:focus-visible{outline:3px solid var(--m)}
+input{width:100%;border-radius:20px;padding:16px;font-size:20px;text-align:center;letter-spacing:6px;transition:.4s var(--e)}
+input:focus{transform:scale(1.03);border-color:var(--m)}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#dial{width:216px;height:216px;border-radius:50%;margin:26px auto;overflow:visible}#dial::before{border-radius:50%}
+#dial svg{width:96px;height:96px}
+#dial::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--m);opacity:0}
+.on #dial::after{animation:r 2.4s ease-out infinite}.ring #dial::after{border-color:var(--c);animation:r .7s infinite}
+.ring #dial::before,.on #dial::before{opacity:1}.on #dial,.ring #dial{color:#171a2b}
+@keyframes r{0%{transform:scale(.94);opacity:1}100%{transform:scale(1.25);opacity:0}}
+nav{position:fixed;left:16px;right:16px;bottom:16px;display:flex;border-radius:32px;padding:6px}
+nav button{background:none;border:0;box-shadow:none;margin:0;flex-direction:column;gap:3px;padding:9px;font-size:12px}
+.pop{animation:p .7s var(--e)}@keyframes p{0%{transform:scale(.8);opacity:0;filter:blur(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<i></i><i></i>
+<main>
+<section><h1>Prohori</h1><p id="s" aria-live="polite"></p>
+<button id="dial" aria-label="Start or stop guard"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M7 12q5-5.5 10 0-5 5.500-10 0z"/><circle cx="12" cy="12" r="1.2"/></svg></button>
+<input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" aria-label="PIN">
+<button id="adm"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Alarm on wrong password</button></section>
+<section><h1>Alarm sound</h1><p>What a stranger will hear</p>
+<div class="g">
+<button data-m="siren"><svg viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 0110 0v6M5 21h14M12 2v2M4 5l1.500 1.500M20 5l-1.500 1.500"/></svg>Police siren</button>
+<button data-m="sos"><svg viewBox="0 0 24 24"><path d="M2 12h3l3-8 5 16 3-11 2 3h4"/></svg>SOS beeps</button>
+<button data-m="custom" id="cu"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span id="nm">Choose your own</span></button></div>
+<button id="pl"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Preview</button>
+<button id="pk"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Pick an audio file</button></section>
+<section><h1>Find my phone</h1><p>Clap or whistle in short bursts</p>
+<div class="g" id="cl"><button data-n="2">2 bursts</button><button data-n="3">3 bursts</button><button data-n="4">4 bursts</button></div>
+<button id="f"></button></section>
+</main>
+<nav>
+<button class="sel"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z"/></svg>Guard</button>
+<button><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9zM18 8q3 4 0 8"/></svg>Sound</button>
+<button><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Finder</button></nav>
+<script>
+const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)];
+let st=[],old='';
+const pop=e=>{e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')};
+function go(i){document.querySelector('main').style.transform=`translateX(${-i*100/3}%)`;all('section').forEach((e,j)=>e.classList.toggle('in',i==j));all('nav button').forEach((e,j)=>e.classList.toggle('sel',i==j))}
+all('nav button').forEach((b,i)=>b.onclick=()=>go(i));go(0);
+function say(t){$('s').textContent=t;pop($('s'))}
+function draw(){const raw=N.state();if(raw===old)return;old=raw;st=raw.split(',');const[has,armed,ring,finder,claps,warn,mode,name]=st;
+document.body.className=+ring||+warn?'ring':+armed?'on':'';
+say(+ring?'Alarm. Enter your PIN and tap the shield':+warn?'Enter your PIN now':+armed?'Guarding. Enter PIN and tap to stop':+has?'Tap the shield to guard':'Create a 4 to 8 digit PIN, then tap');
+all('[data-m]').forEach(b=>b.classList.toggle('sel',b.dataset.m==mode));all('[data-n]').forEach(b=>b.classList.toggle('sel',b.dataset.n==claps));
+if(name){const t=decodeURIComponent(name);if($('nm').textContent!=t){$('nm').textContent=t;pop($('cu'))}}
+$('f').textContent=+finder?'Turn finder off':'Turn finder on'}
+const later=()=>{draw();setTimeout(draw,300)};
+$('dial').onclick=()=>{const v=$('pin').value;
+if(!+st[0]){if(!/^\d{4,8}$/.test(v)){say('PIN needs 4 to 8 digits');return}N.setPin(v)}
+else if(+st[1]||+st[2]){if(!N.disarm(v)){say('Wrong PIN');pop($('pin'));return}$('pin').value='';later();return}
+N.arm();$('pin').value='';later()};
+$('pin').onpaste=()=>pop($('pin'));
+$('adm').onclick=()=>N.admin();
+const locked=()=>{if(+st[1]){go(0);say('Stop guarding to change the sound');return true}};
+all('[data-m]').forEach(b=>b.onclick=()=>{if(locked())return;if(b.dataset.m=='custom'&&!st[7])N.pick();else{N.sound(b.dataset.m);later()}});
+$('pk').onclick=()=>{if(!locked())N.pick()};$('pl').onclick=()=>N.play();
+all('[data-n]').forEach(b=>b.onclick=()=>{N.finder(!!+st[3],+b.dataset.n);later()});
+$('f').onclick=()=>{if(!+st[0]){go(0);say('Create a PIN first');return}N.finder(!+st[3],+st[4]);later()};
+draw();setInterval(draw,700);
+</script>
